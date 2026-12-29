@@ -8,6 +8,8 @@ Cristalda ripara barche a Vieste. Quando qualcuno ruba il vento diventa **Favoni
 
 ## Albi
 
+Si giocano in ordine, uno dopo l'altro. I progressi si salvano nel browser a ogni tappa.
+
 1. **Vento contrario**: Tavoliere, saline, Vieste, grotte marine
 2. **La foresta senza fiato**: Foresta Umbra
 3. **La notte delle fiammelle**: Foggia, ipogei, Lucera

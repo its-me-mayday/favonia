@@ -30,6 +30,7 @@ function update(dt){G.t+=dt;if(G.st!=='play')return;
  if(G.imp&&(G.imp.t-=dt)<=0)G.imp=null;if(G.imp)return;
  if(G.card&&(G.card.t+=dt)>3.1)G.card=null;if(G.place&&(G.place.t+=dt)>3)G.place=null;
  for(const q of PLACES)if(!seen['p'+q[0]]&&P.x>q[0]+60&&(LV>1||q[0]<9700)){seen['p'+q[0]]=1;G.place={a:q[2],b:q[1],t:0}}
+ if(G.saved!==LV*10+G.cp)save();if(G.chap&&(G.chap.t+=dt)>3)G.chap=null;
  G.time+=dt;if(keys.u||keys.d||keys.r||keys.l||touch.id!=null)LEARN.move+=dt;const p=P,cave=inCave(p.x);
  let ix=(keys.r?1:0)-(keys.l?1:0),iy=(keys.d?1:0)-(keys.u?1:0);if(touch.id!=null){ix=cl(touch.x/60,-1,1);iy=cl(touch.y/60,-1,1)}else{const n=hyp(ix,iy);if(n>1){ix/=n;iy/=n}}
  // volo
@@ -105,8 +106,8 @@ function bossUp(b,dt){b.t+=dt;b.hit-=dt;if(LV>1){if(b.dead)b.y+=70*dt;else LEV[L
  if(b.atk===3&&!b.k){b.k=1;if(EN.length<3)EN.push(mk(rage>1?'d':'r',G.cam+W+40,180),mk('r',G.cam+W+90,540))}
  if(b.atk&&b.at<0){b.atk=0;b.at=1.5-rage*.25}}
 function win(){const b=G.boss;b.dead=1;EN.forEach(e=>kill(e));SHOT=[];G.say=null;P.inv=99;for(let i=0;i<5;i++)puff(b.x+rnd(120,-160),b.y+rnd(150,-150),12,i%2?LEMON:'#fff',320,26);
- let best=null;try{best=+localStorage['garbinoBest'+(LV>1?LV:'')]||null;if(!best||G.time<best)localStorage['garbinoBest'+(LV>1?LV:'')]=G.time}catch(e){}
+ let best=null;if(LV>3)try{best=+localStorage.favoniaBest||null;if(!best||G.time<best)localStorage.favoniaBest=G.time}catch(e){}
  const f=s=>`${s/60|0}:${String(s%60|0).padStart(2,'0')}`;
  $('endT').textContent=`${LEV[LV].end} Tempo ${f(G.time)}, ${G.gears} ingranaggi, ${G.falls===1?'1 caduta':G.falls+' cadute'}.${best?` Record precedente ${f(best)}.`:''}`;
- G.imp={x:b.x-60,y:b.y,t:.22,w:'KRAKK!',col:'#ffe94a',s:5};RING=[];$('endN').textContent=LEV[LV].next;$('bNext').hidden=LV>3;$('endH').textContent=LV>3?'Fine':'Continua…';seq(LEV[LV].win,()=>show('end'))}
+ G.imp={x:b.x-60,y:b.y,t:.22,w:'KRAKK!',col:'#ffe94a',s:5};RING=[];$('endN').textContent=LEV[LV].next;seq(LEV[LV].win,nextLevel)}
 

@@ -66,6 +66,6 @@ function begin(cp){G.cp=cp;if(!cp)TURB.forEach(q=>{q.on=0;q.v=0});S=stats();cons
  EN=[];NETS=[];SHOT=[];FX=[];WORD=[];WAVE=[];ROCK=STAL.map(q=>({x:q,y:ceilY(q),st:0,vy:0,t:0}));PICK=HEAL.filter(h=>h[0]>x).map(([a,b])=>({x:a,y:b}));
  GEAR=[];for(let q=CPS[0]+480;q<END-900;q+=520)for(let i=0;i<6;i++){const gx=q+i*52,c=Math.max(ceilY(gx),60),f=Math.min(floorY(gx),SEA);let gy=cl(330+Math.sin(q*.7)*150-Math.sin(i/5*Math.PI)*70,c+70,f-70);if(gx>x)GEAR.push({x:gx,y:gy})}
  spI=SPAWN.findIndex(s=>s[0]>x+300);if(spI<0)spI=99;talkI=TALK.findIndex(s=>s[0]>x-50);if(talkI<0)talkI=99;
- G.boss=null;G.say=null;G.cam=x-300;G.gate=null;G.imp=null;G.card=null;G.place=null;G.done=GATES.map(g=>g[0]<x);RING=[];LEV[LV].reset?.();keys={};mouse.d=0;show('play')}
+ G.boss=null;G.say=null;G.cam=x-300;G.gate=null;G.chap=null;G.imp=null;G.card=null;G.place=null;G.done=GATES.map(g=>g[0]<x);RING=[];LEV[LV].reset?.();keys={};mouse.d=0;show('play')}
 function show(s){G.st=s;for(const e of document.querySelectorAll('.ov'))e.classList.toggle('on',e.id===s);cv.classList.toggle('play',s==='play');const b=document.querySelector('.ov.on button');if(b)b.focus({preventScroll:true});if(windG&&s!=='play')windG.gain.value=0}
 
