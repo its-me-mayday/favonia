@@ -1,57 +1,87 @@
+<div align="center">
+
+<a href="https://mayday-gaming.github.io/favonia/"><img src="docs/cover.jpg" alt="Comic cover: Favonia flies over Vieste with canvas and wooden wings. Title: Vento contrario" width="860"></a>
+
 # Favonia
 
-Gioco d'azione a fumetti per browser PC, ambientato in Capitanata e sul Gargano.
+**A comic-book flying action game set in Capitanata and on the Gargano.**
 
-Cristalda ripara barche a Vieste. Quando qualcuno ruba il vento diventa **Favonia**, dal nome del vento caldo di Foggia, e vola con ali di tela e legno costruite sul trabucco del nonno.
+[![Play in your browser](https://img.shields.io/badge/▶_play-in_your_browser-e0702e?style=for-the-badge)](https://mayday-gaming.github.io/favonia/)
 
-**Gioca:** https://its-me-mayday.github.io/favonia/
+![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-3f8f88) ![platform: desktop browser](https://img.shields.io/badge/platform-desktop_browser-555) ![language: Italian](https://img.shields.io/badge/language-Italian-555)
 
-## Albi
+</div>
 
-Si giocano in ordine, uno dopo l'altro. I progressi si salvano nel browser a ogni tappa.
+Cristalda mends boats in Vieste. When somebody steals the wind she becomes **Favonia**, named after the warm wind of Foggia, and flies on canvas and wooden wings built on her grandfather's *trabucco*.
 
-1. **Vento contrario**: Tavoliere, saline, Vieste, grotte marine
-2. **La foresta senza fiato**: Foresta Umbra
-3. **La notte delle fiammelle**: Foggia, ipogei, Lucera
-4. **Il respiro di Diomede**: isole Tremiti
+Every chapter is a comic book (*albo*): you play through the panels, page after page, across the real landscapes and folklore of northern Apulia.
 
-## Comandi
+## Features
 
-| Tasto | Azione |
+- Four comic-book chapters, played in order, with progress saved in the browser at every stage
+- Hand-inked look: line art, halftones, lettering and panels, all drawn in Canvas 2D
+- Spirits from local folklore, and a boss at the end of every chapter
+- A workshop on the trabucco to build and tune your wings
+- Generated music and sound effects
+
+## How to play
+
+1. **Vento contrario**: the Tavoliere, the salt pans, Vieste and the sea caves
+2. **La foresta senza fiato**: the Foresta Umbra
+3. **La notte delle fiammelle**: Foggia, the hypogea and Lucera
+4. **Il respiro di Diomede**: the Tremiti islands
+
+Against the bosses: hit the three red wheels with the net, then finish with three *Favugnate*.
+
+## Controls
+
+| Key | Action |
 | --- | --- |
-| WASD o frecce | Volo |
-| Clic sinistro | Lancia la rete verso il mouse |
-| J | Lancia la rete con mira automatica |
-| Spazio (tieni e rilascia) | Favugnata |
-| Shift | Scatto |
-| P o Esc | Pausa |
-| M | Audio |
+| `WASD` or arrows | Fly |
+| Left click | Throw the net towards the mouse |
+| `J` | Throw the net with auto-aim |
+| `Space` (hold and release) | Favugnata |
+| `Shift` | Dash |
+| `P` or `Esc` | Pause |
+| `M` | Audio |
 
-Contro i boss: rete sulle tre ruote rosse, poi tre Favugnate.
+## Run it locally
 
-## Sviluppo
-
-HTML, CSS e JavaScript senza dipendenze né build. Grafica in Canvas 2D e audio con Web Audio, tutto generato dal codice.
+It is plain HTML, CSS and JavaScript: no dependencies and no build step.
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-Poi apri http://localhost:8000.
+## Built with
 
-| File | Contenuto |
+- HTML, CSS and JavaScript, no dependencies
+- Canvas 2D for every drawing, Web Audio for every sound
+
+## Project layout
+
+| File | Contents |
 | --- | --- |
-| `js/base.js` | Canvas, costanti, utilità |
-| `js/art.js` | Tratto, retini, lettering, personaggi |
-| `js/data.js` | Dati dell'albo 1, officina, audio, stato |
+| `js/base.js` | Canvas, constants, helpers |
+| `js/art.js` | Line work, halftones, lettering, characters |
+| `js/data.js` | Chapter 1 data, workshop, audio, state |
 | `js/land.js` | Capitanata |
-| `js/scene.js` | Sfondi, rendering, interfaccia |
-| `js/panels.js` | Tavole a fumetti |
-| `js/levels.js` | Albi 2, 3 e 4 |
-| `js/spirits.js` | Spiriti del folklore locale |
-| `js/play.js` | Comandi e logica di gioco |
-| `js/main.js` | Avvio e menu |
+| `js/scene.js` | Backgrounds, rendering, interface |
+| `js/panels.js` | Comic panels |
+| `js/levels.js` | Chapters 2, 3 and 4 |
+| `js/spirits.js` | Spirits from local folklore |
+| `js/play.js` | Controls and game logic |
+| `js/main.js` | Start-up and menus |
 
-## Font
+## Changelog and authors
 
-Luckiest Guy, Knewave e Grandstander, inclusi in `fonts.css`. Le licenze sono in `licenses/`.
+- What changed in each version: [CHANGELOG.md](CHANGELOG.md)
+- Who made what, and the work by others it uses: [AUTHORS.md](AUTHORS.md)
+
+---
+
+<div align="center">
+
+<sub>Part of <a href="https://mayday-gaming.github.io/"><b>Mayday Gaming</b></a>, hand-made games that run in the browser · made by <a href="https://github.com/its-me-mayday">Luca Maggio</a></sub>
+
+</div>
